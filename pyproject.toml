@@ -1,9 +1,9 @@
 [project]
-name = "ranger-roster"
-version = "0.3.0"
-description = "Shift roster for park rangers: who patrols where, and the weekly summary."
+name = "itinerary"
+version = "0.1.0"
+description = "The Visit Las Vegas desk's itinerary module: a trip plan as something a traveller can take with them."
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.10"
 dependencies = []
 
 [project.optional-dependencies]
