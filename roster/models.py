@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import date, datetime, time
+from datetime import date, datetime, time, timedelta
 
 
 @dataclass(frozen=True)
@@ -14,9 +14,11 @@ class Shift:
 
     @property
     def hours(self) -> float:
-        """Length of the shift in hours."""
+        """Length of the shift in hours; a shift that ends at or before its start runs past midnight."""
         start = datetime.combine(self.day, self.start)
         end = datetime.combine(self.day, self.end)
+        if end <= start:
+            end += timedelta(days=1)
         return (end - start).total_seconds() / 3600
 
 
