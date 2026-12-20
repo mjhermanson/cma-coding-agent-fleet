@@ -50,6 +50,12 @@ def test_find(roster):
     assert roster.find('Nobody') is None
 
 
+def test_find_ignores_case(roster):
+    found = roster.find('lee park')
+    assert found is not None
+    assert found.badge == 'YO-130'
+
+
 def test_coverage(roster):
     assert roster.coverage(date(2027, 1, 4)) == {'Glacier Point': 2}
 
