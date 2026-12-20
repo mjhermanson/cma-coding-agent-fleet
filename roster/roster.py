@@ -27,7 +27,7 @@ class Roster:
 
     def find(self, name: str) -> Ranger | None:
         """The ranger with this name, or None."""
-        return next((r for r in self.rangers if r.name == name), None)
+        return next((r for r in self.rangers if r.name.casefold() == name.casefold()), None)
 
     def assign(self, badge: str, shift: Shift) -> None:
         ranger = self._by_badge(badge)
