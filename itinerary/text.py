@@ -5,10 +5,16 @@ from .plan import Day, Plan
 
 
 def day_heading(day: Day) -> str:
-    """A day's heading, such as "Wednesday, Jan 6 · Show floor and Peppermill dinner"."""
-    d = datetime.date.fromisoformat(day.date)
-    heading = f'{d:%A}, {d:%b} {d.day}'
-    return f'{heading} · {day.title}' if day.title else heading
+    """A day's heading, such as "Wednesday, Jan 6 · Show floor and Peppermill dinner".
+
+    A day without a date (date "") is headed by its weekday as the plan names it, such as "Wednesday".
+    """
+    if day.date:
+        d = datetime.date.fromisoformat(day.date)
+        heading = f'{d:%A}, {d:%b} {d.day}'
+    else:
+        heading = day.day
+    return ' · '.join(x for x in (heading, day.title) if x) or 'Day'
 
 
 def to_text(plan: Plan) -> str:
