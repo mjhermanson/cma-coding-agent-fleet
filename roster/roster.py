@@ -54,8 +54,8 @@ class Roster:
                 'badge': r.badge,
                 'shifts': len(r.shifts),
                 'hours': round(total, 1),
-                'average': round(total / len(r.shifts), 1),
-                'longest': round(max(s.hours for s in r.shifts), 1),
+                'average': round(total / len(r.shifts), 1) if r.shifts else 0,
+                'longest': round(max((s.hours for s in r.shifts), default=0), 1),
             })
         return rows
 

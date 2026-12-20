@@ -59,3 +59,10 @@ def test_summary(roster):
     assert [r['name'] for r in rows] == ['Ana Diaz', 'Lee Park']
     assert rows[0] == {'name': 'Ana Diaz', 'badge': 'YO-114', 'shifts': 2, 'hours': 16.0, 'average': 8.0,
                        'longest': 8.0}
+
+
+def test_summary_ranger_without_shifts(roster):
+    roster.add_ranger('Kai Moreno', 'YO-142')
+    rows = roster.summary()
+    assert rows[1] == {'name': 'Kai Moreno', 'badge': 'YO-142', 'shifts': 0, 'hours': 0, 'average': 0,
+                       'longest': 0}
