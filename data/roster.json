@@ -1,0 +1,19 @@
+{
+  "park": "Yosemite National Park",
+  "rangers": [
+    {"name": "Ana Diaz", "badge": "YO-114", "shifts": [
+      {"day": "2027-01-04", "start": "07:00", "end": "15:00", "post": "Glacier Point"},
+      {"day": "2027-01-05", "start": "07:00", "end": "15:00", "post": "Glacier Point"},
+      {"day": "2027-01-06", "start": "08:00", "end": "18:00", "post": "Tuolumne Meadows"},
+      {"day": "2027-01-08", "start": "07:00", "end": "13:00", "post": "Valley Visitor Center"}]},
+    {"name": "Sam Okafor", "badge": "YO-121", "shifts": [
+      {"day": "2027-01-04", "start": "09:00", "end": "17:00", "post": "Valley Visitor Center"},
+      {"day": "2027-01-06", "start": "22:00", "end": "06:00", "post": "Night patrol, Valley Loop"},
+      {"day": "2027-01-07", "start": "09:00", "end": "17:00", "post": "Mariposa Grove"}]},
+    {"name": "Lee Park", "badge": "YO-130", "shifts": [
+      {"day": "2027-01-05", "start": "06:00", "end": "14:00", "post": "Tioga Road"},
+      {"day": "2027-01-06", "start": "06:00", "end": "14:00", "post": "Glacier Point"},
+      {"day": "2027-01-07", "start": "10:00", "end": "20:00", "post": "Mariposa Grove"}]},
+    {"name": "Jordan Reyes", "badge": "YO-142", "shifts": []}
+  ]
+}

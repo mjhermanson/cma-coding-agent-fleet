@@ -1,0 +1,14 @@
+[project]
+name = "ranger-roster"
+version = "0.3.0"
+description = "Shift roster for park rangers: who patrols where, and the weekly summary."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
