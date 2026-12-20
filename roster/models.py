@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import date, datetime, time
+from datetime import date, datetime, time, timedelta
 
 
 @dataclass(frozen=True)
@@ -17,6 +17,8 @@ class Shift:
         """Length of the shift in hours."""
         start = datetime.combine(self.day, self.start)
         end = datetime.combine(self.day, self.end)
+        if end <= start:  # overnight shift: it ends on the next day
+            end += timedelta(days=1)
         return (end - start).total_seconds() / 3600
 
 
