@@ -3,6 +3,7 @@ import argparse
 import sys
 
 from .plan import PlanError, load
+from .share import email_link
 from .text import to_text
 
 
@@ -20,11 +21,14 @@ def main(argv=None) -> int:
     commands = ap.add_subparsers(dest='command', required=True)
     text = commands.add_parser('text', help='the itinerary as plain text')
     text.add_argument('plan', help='a plan JSON file, or - to read it from stdin')
+    email = commands.add_parser('email', help='a mailto: link that emails the itinerary')
+    email.add_argument('plan', help='a plan JSON file, or - to read it from stdin')
+    email.add_argument('--to', default='', help='the address to send it to (default: none, the sender fills it in)')
     args = ap.parse_args(argv)
     try:
         plan = read_plan(args.plan)
     except (OSError, PlanError) as e:
         print(f'itinerary: {e}', file=sys.stderr)
         return 1
-    print(to_text(plan))
+    print(email_link(plan, to=args.to) if args.command == 'email' else to_text(plan))
     return 0
