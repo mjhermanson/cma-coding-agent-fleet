@@ -28,3 +28,24 @@ def test_a_bad_plan_is_an_error_not_a_traceback():
     assert r.returncode == 1
     assert r.stderr.startswith('itinerary: ')
     assert 'Traceback' not in r.stderr
+
+
+def test_email_from_a_file():
+    r = run('email', str(SAMPLE))
+    assert r.returncode == 0
+    link = r.stdout.strip()
+    assert link.startswith('mailto:?subject=Your%20Las%20Vegas%20trip%3A%202027-01-06%20to%202027-01-08&body=')
+    assert len(link) <= 2000
+
+
+def test_email_from_stdin():
+    r = run('email', '-', stdin=SAMPLE.read_text(encoding='utf-8'))
+    assert r.returncode == 0
+    assert 'Friday%2C%20Jan%208' in r.stdout
+    assert r.stdout == run('email', str(SAMPLE)).stdout
+
+
+def test_email_with_a_bad_plan_is_an_error():
+    r = run('email', '-', stdin='{"days": []}')
+    assert r.returncode == 1
+    assert r.stderr.startswith('itinerary: ')
